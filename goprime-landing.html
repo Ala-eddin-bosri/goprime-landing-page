@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GoPrime Digital Center — Your premier digital transformation partner. Web development, AI, automation, branding, and full-spectrum digital services.">
+<title>GoPrime Digital Center — Transform. Innovate. Grow.</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --prime-blue: #2B9AF3;
+    --prime-blue-dark: #1a7dd4;
+    --prime-blue-glow: rgba(43,154,243,0.18);
+    --prime-blue-mid: rgba(43,154,243,0.08);
+    --bg-base: #0A0C10;
+    --bg-surface: #0F1218;
+    --bg-card: #13171F;
+    --bg-card-hover: #181D27;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(43,154,243,0.35);
+    --text-primary: #F0F2F7;
+    --text-secondary: #8B93A5;
+    --text-muted: #4E5668;
+    --charcoal: #2C3349;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg-base); }
+  ::-webkit-scrollbar-thumb { background: var(--charcoal); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(10,12,16,0.78);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+    color: var(--text-primary); text-decoration: none; letter-spacing: -0.3px;
+  }
+  .nav-logo-icon {
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2.2rem; }
+  .nav-links a {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 0.875rem; font-weight: 400; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-cta {
+    background: var(--prime-blue);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--prime-blue-dark) !important; transform: translateY(-1px); }
+  .nav-menu-btn { display: none; background: none; border: none; color: var(--text-primary); cursor: pointer; padding: 4px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 7rem 5% 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(43,154,243,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(43,154,243,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse 30% 30% at 20% 70%, rgba(44,51,73,0.3) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(43,154,243,0.1);
+    border: 1px solid rgba(43,154,243,0.25);
+    color: var(--prime-blue);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 1.8rem; position: relative; z-index: 1;
+    animation: fadeInDown 0.7s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--prime-blue); border-radius: 50%; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes countUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.4rem;
+    position: relative; z-index: 1;
+    animation: fadeInDown 0.8s 0.1s ease both;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, #2B9AF3 0%, #6BC5FF 50%, #2B9AF3 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 2.4rem;
+    position: relative; z-index: 1;
+    line-height: 1.7;
+    animation: fadeInUp 0.8s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    position: relative; z-index: 1;
+    animation: fadeInUp 0.8s 0.35s ease both;
+  }
+  .btn-primary {
+    background: var(--prime-blue);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-weight: 500; font-size: 0.95rem;
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.18s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(43,154,243,0.3);
+  }
+  .btn-primary:hover { background: var(--prime-blue-dark); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(43,154,243,0.4); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-weight: 400; font-size: 0.95rem;
+    border: 1px solid var(--border);
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, background 0.2s, transform 0.18s;
+  }
+  .btn-secondary:hover { border-color: rgba(43,154,243,0.4); background: rgba(43,154,243,0.06); transform: translateY(-2px); }
+  .hero-float-elements {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    animation: fadeIn 1.5s 0.5s ease both;
+  }
+  .float-el {
+    position: absolute;
+    background: rgba(43,154,243,0.06);
+    border: 1px solid rgba(43,154,243,0.12);
+    border-radius: var(--radius);
+    backdrop-filter: blur(4px);
+    padding: 0.7rem 1.1rem;
+    font-size: 0.75rem; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .float-el svg { color: var(--prime-blue); flex-shrink: 0; }
+  .float-el-1 { top: 22%; left: 4%; animation: float 5s 0s ease-in-out infinite; }
+  .float-el-2 { top: 30%; right: 4%; animation: float 5s 0.8s ease-in-out infinite; }
+  .float-el-3 { bottom: 22%; left: 6%; animation: float 5s 1.6s ease-in-out infinite; }
+  .float-el-4 { bottom: 20%; right: 5%; animation: float 5s 2.4s ease-in-out infinite; }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    animation: fadeIn 1s 1s ease both;
+  }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--prime-blue), transparent); animation: float 1.5s ease-in-out infinite; }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 5%; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--prime-blue); font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before { content:''; display:block; width:16px; height:1px; background:var(--prime-blue); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin-bottom: 1.2rem;
+  }
+  .section-sub {
+    color: var(--text-secondary);
+    font-size: 1.05rem; font-weight: 300;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+  .text-center .section-tag { justify-content: center; }
+  .text-center .section-tag::before { display: none; }
+  .text-center .section-tag::after { content:''; display:block; width:16px; height:1px; background:var(--prime-blue); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .about-visual {
+    position: relative; border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-visual-inner {
+    width: 200px; height: 200px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(43,154,243,0.2);
+    animation: spin 20s linear infinite;
+  }
+  .about-ring-1 { width: 100%; height: 100%; }
+  .about-ring-2 { width: 75%; height: 75%; border-color: rgba(43,154,243,0.15); animation-duration: 14s; animation-direction: reverse; }
+  .about-ring-3 { width: 50%; height: 50%; border-color: rgba(43,154,243,0.25); animation-duration: 10s; }
+  .about-ring-dot {
+    position: absolute; width: 8px; height: 8px;
+    background: var(--prime-blue); border-radius: 50%;
+    top: -4px; left: 50%; transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(43,154,243,0.8);
+  }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .about-logo-center {
+    width: 60px; height: 60px;
+    background: rgba(43,154,243,0.12);
+    border: 1px solid rgba(43,154,243,0.3);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2;
+    box-shadow: 0 0 40px rgba(43,154,243,0.2);
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+  }
+  .about-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .about-stat-card:hover { border-color: var(--border-hover); }
+  .about-stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800;
+    color: var(--prime-blue);
+    letter-spacing: -0.04em;
+  }
+  .about-stat-label { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+  .about-text p { color: var(--text-secondary); font-weight: 300; font-size: 1.02rem; line-height: 1.75; margin-bottom: 1rem; }
+
+  /* SERVICES */
+  .services-bg { background: var(--bg-surface); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    margin-top: 3.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+    position: relative;
+    transition: background 0.25s;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(43,154,243,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { background: var(--bg-card-hover); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(43,154,243,0.1);
+    border: 1px solid rgba(43,154,243,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.1rem;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover .service-icon { background: rgba(43,154,243,0.18); box-shadow: 0 0 16px rgba(43,154,243,0.25); }
+  .service-icon svg { color: var(--prime-blue); }
+  .service-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .service-card p { font-size: 0.855rem; color: var(--text-secondary); line-height: 1.6; font-weight: 300; }
+
+  /* WHY US */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .why-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .why-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .why-card-num {
+    font-family: var(--font-display);
+    font-size: 4rem; font-weight: 800;
+    color: rgba(43,154,243,0.07);
+    position: absolute; top: 0.5rem; right: 1.2rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+  .why-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, rgba(43,154,243,0.15) 0%, rgba(43,154,243,0.05) 100%);
+    border: 1px solid rgba(43,154,243,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .why-card h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; font-weight: 300; }
+
+  /* PORTFOLIO */
+  .portfolio-bg { background: var(--bg-surface); }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .portfolio-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s, border-color 0.25s;
+    group: true;
+  }
+  .portfolio-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+  .portfolio-thumb {
+    height: 200px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .portfolio-thumb-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,12,16,0.5);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portfolio-card:hover .portfolio-thumb-overlay { opacity: 1; }
+  .portfolio-info { padding: 1.4rem 1.5rem; }
+  .portfolio-tag {
+    display: inline-block;
+    background: rgba(43,154,243,0.1);
+    color: var(--prime-blue);
+    border: 1px solid rgba(43,154,243,0.2);
+    font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 4px; margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .portfolio-info h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.35rem; }
+  .portfolio-info p { font-size: 0.83rem; color: var(--text-secondary); font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testi-slider { margin-top: 3.5rem; position: relative; overflow: hidden; }
+  .testi-track { display: flex; gap: 1.5rem; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .testi-card {
+    min-width: calc(33.33% - 1rem);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+  .testi-card:hover { border-color: var(--border-hover); }
+  .testi-stars { color: var(--prime-blue); font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; font-weight: 300; margin-bottom: 1.4rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--prime-blue) 0%, #1a5a9e 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+    color: #fff; flex-shrink: 0;
+  }
+  .testi-name { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+  .testi-role { font-size: 0.78rem; color: var(--text-muted); }
+  .testi-controls { display: flex; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
+  .testi-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .testi-btn:hover { border-color: var(--prime-blue); color: var(--prime-blue); background: var(--prime-blue-mid); }
+
+  /* STATS */
+  .stats-bg { background: var(--bg-surface); }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .stat-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--prime-blue), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .stat-card:hover::after { opacity: 1; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 3rem; font-weight: 800;
+    color: var(--prime-blue);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label { font-size: 0.88rem; color: var(--text-secondary); font-weight: 300; }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-top: 3.5rem;
+  }
+  .contact-info h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.7rem; }
+  .contact-info p { color: var(--text-secondary); font-weight: 300; font-size: 0.92rem; margin-bottom: 2rem; line-height: 1.7; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;
+    color: var(--text-secondary); font-size: 0.88rem;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--prime-blue-mid);
+    border: 1px solid rgba(43,154,243,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--prime-blue);
+  }
+  .social-links { display: flex; gap: 0.75rem; margin-top: 2rem; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .social-link:hover { border-color: var(--prime-blue); color: var(--prime-blue); background: var(--prime-blue-mid); transform: translateY(-2px); }
+  .map-placeholder {
+    margin-top: 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    height: 180px;
+    background: var(--bg-card);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 0.82rem; gap: 8px;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; letter-spacing: 0.02em; }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 9px; padding: 0.75rem 1rem;
+    color: var(--text-primary); font-family: var(--font-body); font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s, background 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: rgba(43,154,243,0.5);
+    background: rgba(43,154,243,0.04);
+  }
+  .form-group textarea { min-height: 100px; }
+  .form-group select option { background: var(--bg-base); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand p { color: var(--text-secondary); font-size: 0.88rem; font-weight: 300; line-height: 1.7; margin: 1rem 0 1.5rem; max-width: 280px; }
+  .footer-col h4 { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+  .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 300; margin-bottom: 0.5rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text-primary); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 1.5rem;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom-links a:hover { color: var(--text-secondary); }
+
+  /* MOBILE NAV OVERLAY */
+  .mobile-nav {
+    position: fixed; inset: 0; z-index: 200;
+    background: var(--bg-base);
+    display: none; flex-direction: column;
+    padding: 5rem 5% 2rem;
+    gap: 0.5rem;
+    transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    color: var(--text-secondary); text-decoration: none;
+    font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+    padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .mobile-nav a:hover { color: var(--prime-blue); }
+  .mobile-close {
+    position: absolute; top: 1.5rem; right: 5%;
+    background: none; border: none; color: var(--text-primary);
+    cursor: pointer; font-size: 1.5rem;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-visual { aspect-ratio: auto; height: 280px; }
+    .portfolio-grid { grid-template-columns: repeat(2,1fr); }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .testi-card { min-width: calc(50% - 0.75rem); }
+    .nav-links { display: none; }
+    .nav-menu-btn { display: flex; }
+    .mobile-nav { display: flex; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .testi-card { min-width: 90%; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .float-el-1, .float-el-4 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo" aria-label="GoPrime Digital Center">
+    <div class="nav-logo-icon">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 3L25 10V20L15 27L5 20V10L15 3Z" fill="rgba(43,154,243,0.1)" stroke="rgba(43,154,243,0.5)" stroke-width="1"/>
+        <path d="M10 16L15 11L20 16" stroke="#2B9AF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 21L15 16L20 21" stroke="#2C3349" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    GoPrime
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Work</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+  <button class="nav-menu-btn" onclick="toggleMobileNav()" aria-label="Open menu">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+      <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="toggleMobileNav()" aria-label="Close menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#services" onclick="toggleMobileNav()">Services</a>
+  <a href="#portfolio" onclick="toggleMobileNav()">Portfolio</a>
+  <a href="#testimonials" onclick="toggleMobileNav()">Testimonials</a>
+  <a href="#stats" onclick="toggleMobileNav()">Stats</a>
+  <a href="#contact" onclick="toggleMobileNav()" style="color:var(--prime-blue)">Contact Us →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-float-elements">
+    <div class="float-el float-el-1">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16,3 21,3 21,8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21,16 21,21 16,21"/><line x1="4" y1="4" x2="21" y2="21"/></svg>
+      AI-Powered Growth
+    </div>
+    <div class="float-el float-el-2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Enterprise Security
+    </div>
+    <div class="float-el float-el-3">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+      99.9% Uptime SLA
+    </div>
+    <div class="float-el float-el-4">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+      24/7 Support
+    </div>
+  </div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Digital Digital Center
+  </div>
+  <h1>
+    Build. Scale. <br>
+    <span class="accent">Dominate Digital.</span>
+  </h1>
+  <p class="hero-sub">
+    GoPrime Digital Center delivers cutting-edge technology solutions — from AI automation to premium web development — that accelerate your business in the digital era.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">
+      Start Your Project
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+    <a href="#services" class="btn-secondary">
+      Explore Services
+    </a>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-tag">About GoPrime</div>
+    <h2 class="section-title">We're the engine behind<br>your digital success</h2>
+    <p class="section-sub">A full-spectrum digital agency combining strategic thinking, cutting-edge technology, and world-class creativity to help businesses thrive in a digital-first world.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal reveal-delay-1">
+      <div class="about-visual-inner">
+        <div class="about-ring about-ring-1"><div class="about-ring-dot"></div></div>
+        <div class="about-ring about-ring-2"></div>
+        <div class="about-ring about-ring-3"><div class="about-ring-dot" style="background:#2C3349;box-shadow:0 0 10px rgba(44,51,73,0.8);top:auto;bottom:-4px;"></div></div>
+        <div class="about-logo-center">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <path d="M10 16L15 11L20 16" stroke="#2B9AF3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 21L15 16L20 21" stroke="rgba(43,154,243,0.4)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;">
+        <div style="background:rgba(43,154,243,0.08);border:1px solid rgba(43,154,243,0.15);border-radius:10px;padding:0.8rem 1rem;display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,0.6);flex-shrink:0;"></div>
+          <span style="font-size:0.8rem;color:var(--text-secondary);">All systems operational</span>
+          <span style="margin-left:auto;font-size:0.75rem;color:var(--text-muted);">99.9% uptime</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <p>GoPrime Digital Center is a premier digital transformation partner, helping businesses of all sizes harness the full power of modern technology. We combine strategic insight with technical excellence to deliver measurable results.</p>
+      <p>From startups launching their first product to enterprises reshaping their digital infrastructure — we craft bespoke solutions that don't just meet expectations, they redefine them.</p>
+      <div class="about-stats">
+        <div class="about-stat-card">
+          <div class="about-stat-num">200+</div>
+          <div class="about-stat-label">Projects Delivered</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">98%</div>
+          <div class="about-stat-label">Client Satisfaction</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">5+</div>
+          <div class="about-stat-label">Years Experience</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">15+</div>
+          <div class="about-stat-label">Expert Specialists</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-bg">
+  <div class="reveal text-center">
+    <div class="section-tag">Our Services</div>
+    <h2 class="section-title">Full-spectrum digital solutions</h2>
+    <p class="section-sub">Every service you need to build, grow, and scale your digital presence — under one roof.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg></div>
+      <h3>Web Development</h3>
+      <p>High-performance, scalable web applications built with the latest frameworks and best practices.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+      <h3>Mobile App Development</h3>
+      <p>Native and cross-platform mobile apps that deliver exceptional user experiences on iOS and Android.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <h3>UI/UX Design</h3>
+      <p>Intuitive, beautiful interfaces designed with rigorous user research and modern design systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <h3>Brand Identity & Design</h3>
+      <p>Distinctive brand identities that communicate your value and resonate with your target audience.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+      <h3>Social Media Management</h3>
+      <p>Strategic social media campaigns that build communities, drive engagement, and grow your brand.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div>
+      <h3>Digital Marketing</h3>
+      <p>Data-driven marketing strategies across all digital channels to maximize your ROI and reach.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>SEO Optimization</h3>
+      <p>Technical and content SEO strategies that push your business to the top of search results.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+      <h3>IT Support & Assistance</h3>
+      <p>Reliable technical support and IT infrastructure management to keep your operations running smoothly.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3>Business Digitalization</h3>
+      <p>Transform traditional business processes into efficient, modern digital workflows and systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <h3>Data Management</h3>
+      <p>End-to-end data solutions including analytics, warehousing, and business intelligence dashboards.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>AI Chatbots</h3>
+      <p>Intelligent, conversational AI systems that automate customer support and drive sales 24/7.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23,4 23,10 17,10"/><polyline points="1,20 1,14 7,14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+      <h3>Automation Systems</h3>
+      <p>Smart automation pipelines that eliminate repetitive work and accelerate business processes.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+      <h3>Cloud Solutions</h3>
+      <p>Scalable cloud architecture, migration, and management across AWS, Azure, and Google Cloud.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+      <h3>E-commerce Solutions</h3>
+      <p>Custom e-commerce platforms and optimized stores that convert browsers into loyal customers.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="23,7 16,12 23,17 23,7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+      <h3>Graphic Design & Video</h3>
+      <p>Stunning visual content and video production that captures attention and communicates your story.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></div>
+      <h3>Custom Software</h3>
+      <p>Bespoke software solutions engineered to solve your unique business challenges with precision.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27,6.96 12,12.01 20.73,6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+      <h3>Hosting & Maintenance</h3>
+      <p>Managed hosting, continuous maintenance, and proactive monitoring for peace of mind.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Cybersecurity</h3>
+      <p>Comprehensive security audits, penetration testing, and ongoing protection for your digital assets.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <h3>Content Creation</h3>
+      <p>Compelling, SEO-optimized content that attracts your ideal audience and drives conversions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <h3>Business Consulting</h3>
+      <p>Strategic digital transformation consulting to future-proof your business and unlock growth opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="reveal text-center">
+    <div class="section-tag">Why GoPrime</div>
+    <h2 class="section-title">The GoPrime advantage</h2>
+    <p class="section-sub">Six pillars that set us apart and make us the trusted choice for ambitious businesses.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-card-num">01</div>
+      <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B9AF3" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8l4 4-4 4"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
+      <h3>Relentless Innovation</h3>
+      <p>We stay ahead of the curve, adopting emerging technologies to give your business a competitive edge no one else has.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-card-num">02</div>
+      <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B9AF3" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+      <h3>Lightning-Fast Support</h3>
+      <p>Our 24/7 support team responds in minutes, not days. Because your business doesn't operate on a 9-to-5 schedule.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-card-num">03</div>
+      <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B9AF3" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Elite Professional Team</h3>
+      <p>Handpicked specialists across development, design, marketing, and strategy — united by a passion for excellence.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-card-num">04</div>
+      <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B9AF3" stroke-width="1.8"><polyline points="16,18 22,12 16,6"/><polyline points="8,6 2,12 8,18"/></svg></div>
+      <h3>Modern Tech Stack</h3>
+      <p>We build with cutting-edge frameworks, cloud infrastructure, and modern architectures — no legacy code shortcuts.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-card-num">05</div>
+      <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B9AF3" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12s1.5-3 4-3 4 3 4 3-1.5 3-4 3-4-3-4-3z"/><circle cx="12" cy="12" r="1.5" fill="#2B9AF3"/></svg></div>
+      <h3>AI & Automation Mastery</h3>
+      <p>Specialized AI integration and intelligent automation that genuinely transform how your business operates and scales.</p>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-card-num">06</div>
+      <div class="why-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B9AF3" stroke-width="1.8"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26 12,2"/></svg></div>
+      <h3>Creative Excellence</h3>
+      <p>We don't just build functional products — we craft experiences that inspire, engage, and leave lasting impressions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="portfolio-bg">
+  <div class="reveal text-center">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-title">Projects that speak for themselves</h2>
+    <p class="section-sub">A selection of transformative projects delivered with precision and passion.</p>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-card reveal">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#0F1A2E 0%,#1a3a5c 100%);">
+        <span>🏦</span>
+        <div class="portfolio-thumb-overlay">
+          <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">View Case Study →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <span class="portfolio-tag">Fintech</span>
+        <h3>NexaBank Platform</h3>
+        <p>Full-stack banking portal with AI-driven fraud detection and real-time analytics dashboard.</p>
+      </div>
+    </div>
+    <div class="portfolio-card reveal reveal-delay-1">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#0F2318 0%,#1a4a2e 100%);">
+        <span>🛒</span>
+        <div class="portfolio-thumb-overlay">
+          <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">View Case Study →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <span class="portfolio-tag">E-commerce</span>
+        <h3>LuxeCart Commerce</h3>
+        <p>Premium e-commerce platform driving 340% increase in conversion rates for a luxury brand.</p>
+      </div>
+    </div>
+    <div class="portfolio-card reveal reveal-delay-2">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1C0F2E 0%,#3a1a5c 100%);">
+        <span>🤖</span>
+        <div class="portfolio-thumb-overlay">
+          <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">View Case Study →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <span class="portfolio-tag">AI & Automation</span>
+        <h3>AutoCore Enterprise</h3>
+        <p>AI-powered workflow automation suite cutting operational costs by 60% for a logistics firm.</p>
+      </div>
+    </div>
+    <div class="portfolio-card reveal">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1C1A0A 0%,#4a3a0e 100%);">
+        <span>🏥</span>
+        <div class="portfolio-thumb-overlay">
+          <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">View Case Study →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <span class="portfolio-tag">Healthcare</span>
+        <h3>MediLink App</h3>
+        <p>HIPAA-compliant patient management mobile app with telemedicine and appointment scheduling.</p>
+      </div>
+    </div>
+    <div class="portfolio-card reveal reveal-delay-1">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#0A1C1C 0%,#0e3a3a 100%);">
+        <span>📊</span>
+        <div class="portfolio-thumb-overlay">
+          <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">View Case Study →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <span class="portfolio-tag">Analytics</span>
+        <h3>DataVision Dashboard</h3>
+        <p>Real-time business intelligence platform processing 10M+ data points daily with AI insights.</p>
+      </div>
+    </div>
+    <div class="portfolio-card reveal reveal-delay-2">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1A0A0A 0%,#3a1414 100%);">
+        <span>🎓</span>
+        <div class="portfolio-thumb-overlay">
+          <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.6rem 1.2rem;">View Case Study →</a>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <span class="portfolio-tag">EdTech</span>
+        <h3>LearnPulse Platform</h3>
+        <p>Adaptive e-learning platform with personalized AI tutoring serving 50,000+ active students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal text-center">
+    <div class="section-tag">Client Reviews</div>
+    <h2 class="section-title">Trusted by visionary businesses</h2>
+    <p class="section-sub">Real results from real clients who partnered with GoPrime to achieve extraordinary outcomes.</p>
+  </div>
+  <div class="testi-slider reveal" id="testiSlider">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"GoPrime completely transformed our digital operations. Their AI automation suite reduced our manual workload by 70% and the results have been nothing short of extraordinary."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Ahmed Khalil</div>
+            <div class="testi-role">CEO, Meridian Holdings</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The e-commerce platform they built for us is exceptional. Within 3 months of launch, our online revenue increased by 280%. The team is incredibly professional and responsive."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SB</div>
+          <div>
+            <div class="testi-name">Sara Benali</div>
+            <div class="testi-role">Founder, LuxeMode Store</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"GoPrime's cybersecurity audit revealed critical vulnerabilities we didn't know existed. Their team patched everything and set up monitoring systems that give us complete peace of mind."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div>
+            <div class="testi-name">Marc Rousseau</div>
+            <div class="testi-role">CTO, DataSafe Corp</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Their branding and social media work elevated our startup from unknown to recognized. The quality and creativity they bring is on par with international agencies but at a fair price."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">LA</div>
+          <div>
+            <div class="testi-name">Leila Amara</div>
+            <div class="testi-role">Marketing Director, Novara Startup</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The mobile app they developed exceeded every expectation. Clean code, beautiful design, and delivered two weeks ahead of schedule. GoPrime is truly best-in-class."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">OT</div>
+          <div>
+            <div class="testi-name">Omar Trabelsi</div>
+            <div class="testi-role">Product Manager, HealthTrack</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-controls">
+    <button class="testi-btn" onclick="slideTestimonials(-1)" aria-label="Previous">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+    </button>
+    <button class="testi-btn" onclick="slideTestimonials(1)" aria-label="Next">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="stats-bg">
+  <div class="reveal text-center">
+    <div class="section-tag">By the Numbers</div>
+    <h2 class="section-title">Results that define us</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-num" data-target="200">0+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-1">
+      <div class="stat-num" data-target="98">0%</div>
+      <div class="stat-label">Client Satisfaction Rate</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-2">
+      <div class="stat-num" data-target="50">0+</div>
+      <div class="stat-label">Happy Clients Worldwide</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-3">
+      <div class="stat-num" data-target="5">0+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-tag">Contact Us</div>
+    <h2 class="section-title">Let's build something<br>extraordinary together</h2>
+    <p class="section-sub">Tell us about your project and we'll get back to you within 24 hours with a tailored proposal.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal reveal-delay-1">
+      <h3>Get in Touch</h3>
+      <p>We'd love to hear about your project. Reach out and let's start a conversation about how GoPrime can help your business grow.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <span>contact@goprimedigitalcenter.com</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.92 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <span>+216 26524649</span>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <span>Mareth, Gabes, Tunisia</span>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Twitter/X">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+      </div>
+      <div class="map-placeholder">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Mareth, Gabes, Tunisia — Google Maps
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="ala">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="bosri">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="alabosri@company.com">
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Your company name">
+        </div>
+        <div class="form-group">
+          <label>Service Interest</label>
+          <select>
+            <option value="" disabled selected>Select a service</option>
+            <option>Web Development</option>
+            <option>Mobile App Development</option>
+            <option>UI/UX Design</option>
+            <option>AI Chatbots & Automation</option>
+            <option>Digital Marketing & SEO</option>
+            <option>Cybersecurity</option>
+            <option>Cloud Solutions</option>
+            <option>E-commerce Solutions</option>
+            <option>Business Consulting</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us about your project, goals, and timeline..."></textarea>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;justify-content:center;" onclick="handleFormSubmit(this)">
+          Send Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9 22,2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo" style="font-size:1.1rem;">
+        <div class="nav-logo-icon">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none">
+            <path d="M15 3L25 10V20L15 27L5 20V10L15 3Z" fill="rgba(43,154,243,0.1)" stroke="rgba(43,154,243,0.4)" stroke-width="1"/>
+            <path d="M10 16L15 11L20 16" stroke="#2B9AF3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 21L15 16L20 21" stroke="#2C3349" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        GoPrime Digital Center
+      </a>
+      <p>Empowering businesses through cutting-edge technology, innovative design, and strategic digital solutions that drive real, measurable growth.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#" class="social-link" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="social-link" aria-label="Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Web Development</a>
+      <a href="#services">Mobile Apps</a>
+      <a href="#services">UI/UX Design</a>
+      <a href="#services">AI & Automation</a>
+      <a href="#services">Cybersecurity</a>
+      <a href="#services">Cloud Solutions</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About Us</a>
+      <a href="#portfolio">Our Work</a>
+      <a href="#why">Why GoPrime</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:contact@goprimedigital.com">Email Us</a>
+      <a href="#contact">WhatsApp</a>
+      <a href="#contact">Schedule a Call</a>
+      <a href="#contact">Get a Quote</a>
+      <a href="#contact">Support Portal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GoPrime Digital Center. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // NAV scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if (window.scrollY > 50) {
+      nav.style.padding = '0.75rem 5%';
+    } else {
+      nav.style.padding = '1.1rem 5%';
+    }
+  });
+
+  // Mobile nav
+  let mobileNavOpen = false;
+  function toggleMobileNav() {
+    mobileNavOpen = !mobileNavOpen;
+    const mn = document.getElementById('mobileNav');
+    if (mobileNavOpen) {
+      mn.style.display = 'flex';
+      setTimeout(() => mn.classList.add('open'), 10);
+      document.body.style.overflow = 'hidden';
+    } else {
+      mn.classList.remove('open');
+      setTimeout(() => { mn.style.display = 'none'; }, 350);
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Testimonials slider
+  let testiIndex = 0;
+  let visibleCount = window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 3;
+  const testiCards = document.querySelectorAll('.testi-card').length;
+  function slideTestimonials(dir) {
+    const track = document.getElementById('testiTrack');
+    const cards = track.querySelectorAll('.testi-card');
+    const cardWidth = cards[0].offsetWidth + 24;
+    const maxIndex = testiCards - visibleCount;
+    testiIndex = Math.max(0, Math.min(testiIndex + dir, maxIndex));
+    track.style.transform = `translateX(-${testiIndex * cardWidth}px)`;
+  }
+  window.addEventListener('resize', () => {
+    visibleCount = window.innerWidth < 700 ? 1 : window.innerWidth < 1000 ? 2 : 3;
+  });
+
+  // Stats counter animation
+  function animateCount(el, target, suffix) {
+    let start = 0;
+    const duration = 2000;
+    const startTime = performance.now();
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const el = e.target.querySelector('.stat-num');
+        if (!el) return;
+        const target = parseInt(el.getAttribute('data-target'));
+        const suffix = el.textContent.includes('%') ? '%' : '+';
+        animateCount(el, target, suffix);
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stat-card').forEach(c => statsObserver.observe(c));
+
+  // Form submit
+  function handleFormSubmit(btn) {
+    const original = btn.innerHTML;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg> Message Sent!';
+    btn.style.background = '#16a34a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3500);
+  }
+</script>
+</body>
+</html>
